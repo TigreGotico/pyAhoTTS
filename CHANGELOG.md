@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.2a1](https://github.com/TigreGotico/pyAhoTTS/tree/0.1.2a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/pyAhoTTS/compare/0.1.1a3...0.1.2a1)
+
+**Merged pull requests:**
+
+- fix\(ci\): write step outputs to GITHUB\_OUTPUT, set-output is deprecated [\#19](https://github.com/TigreGotico/pyAhoTTS/pull/19) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.1a3](https://github.com/TigreGotico/pyAhoTTS/tree/0.1.1a3) (2026-09-26)
 
 [Full Changelog](https://github.com/TigreGotico/pyAhoTTS/compare/0.1.1a2...0.1.1a3)
