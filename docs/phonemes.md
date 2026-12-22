@@ -1,66 +1,49 @@
-# Phonemes (phonetic transcription)
+# Phoneme transcription
 
-`get_phonemes()` exposes the AhoTTS linguistic front end as phonemes without
-synthesizing audio, so it can be used as a grapheme-to-phoneme (G2P) component on
-its own.
+<!-- agent-hint
+covers: the format of get_phonemes and the SAMPA to IPA map
+source: pyahotts/__init__.py, src/htts_wrapper.cpp
+generated: no
+verify: python -c "from pyahotts import AhoTTS, SAMPA_TO_IPA; assert SAMPA_TO_IPA['s\`'] == 'ʂ' and AhoTTS().get_phonemes('Kaixo mundua!', ipa=True) == [['k', 'a', 'j', 'ʃ', \"'o\"], ['m', 'u', 'n', 'd', \"'u\", 'a']]"
+see: architecture.md
+-->
+
+`get_phonemes()` runs the AhoTTS linguistic front end only, so you can use it as a grapheme-to-phoneme step.
+
+## Example
 
 ```python
-from pyahotts import AhoTTS, SAMPA_TO_IPA
+from pyahotts import AhoTTS
+
 tts = AhoTTS()
-tts.get_phonemes("Kaixo mundua!", lang="eu", ipa=True)
-# [['k', 'a', 'j', 'ʃ', "'o"], ['m', 'u', 'n', 'd', "'u", 'a']]
+print(tts.get_phonemes("Kaixo mundua!", lang="eu", ipa=True))
+```
+
+```text
+[['k', 'a', 'j', 'ʃ', "'o"], ['m', 'u', 'n', 'd', "'u", 'a']]
 ```
 
 ## Output format
 
-- A **list of words**. Each word is a **list of phone tokens** in order.
-- **Lexical stress** is a leading `'` on the stressed nucleus (e.g. `"'o"`).
-- Phones are **SAMPA** by default, or **IPA** when `ipa=True`.
+- The result is a list of words. Each word is a list of phones in order.
+- A leading `'` marks the stressed vowel.
+- The phones are SAMPA, or IPA with `ipa=True`. Pauses are not in the output.
 
-## How it is produced
+## Pipeline
 
-Internally the engine runs the full linguistic pipeline and the transcription is
-read off the resolved utterance:
+The engine normalizes the text (numbers, dates, abbreviations), converts graphemes to phonemes, makes syllables, assigns stress and names each phone in SAMPA. It uses its own phone table, not the labels of the acoustic model, so `z` is `s\`` and `tz` is `ts\``.
 
-```
-text
- → normalization (numbers, dates, abbreviations)
- → grapheme-to-phoneme (digraphs tt, dd, tx, ts, tz, ll, rr, x, z, s, …)
- → syllabification
- → lexical stress assignment
- → SAMPA phone names (canonical, from the engine's phone table)
+## SAMPA to IPA
+
+`ipa=True` maps each phone through `SAMPA_TO_IPA` and keeps the stress mark. Print the full table with this command:
+
+```bash
+python -c "from pyahotts import SAMPA_TO_IPA; print(SAMPA_TO_IPA)"
 ```
 
-The native side walks the utterance one word at a time, emitting the canonical
-SAMPA for each phone via the engine's `phone_tosampa` table. This is not the
-HTS-label remaps used for the acoustic model, so e.g. `z`→`s\`` and `tz`→`ts\``
-are preserved, with `'` prefixed on stressed nuclei. Pause and silence phones
-are dropped. Word boundaries separate the lists.
+The table matches the one of the [arrandi phonemizer](https://huggingface.co/spaces/arrandi/phonemizer-eus-esp).
 
-## SAMPA → IPA
-
-`ipa=True` maps each phone through `SAMPA_TO_IPA` (importable from `pyahotts`).
-The mapping matches the one shipped with the Aholab phonemizer:
-
-| SAMPA | IPA | | SAMPA | IPA | | SAMPA | IPA |
-|---|---|---|---|---|---|---|---|
-| `g` | ɡ | | `tS` | tʃ | | `ts\`` | tʂ |
-| `B` | β | | `D` | ð | | `G` | ɣ |
-| `T` | θ | | `s\`` | ʂ | | `S` | ʃ |
-| `J` | ɲ | | `L` | ʎ | | `r` | ɾ |
-| `rr` | r | | `jj` | ʝ | | `gj` | ɟ |
-
-(Full table in `pyahotts.SAMPA_TO_IPA`.) Stress marks are preserved across the
-conversion.
-
-## Notes & limitations
-
-- The transcription reflects the **bundled engine version** (V1, see
-  [Versions](versions.md)). Other AhoTTS releases phonemize slightly differently
-  (diphthong glides, stress, dictionary exceptions). Pin behavior with the
-  [golden tests](testing.md).
-- AhoTTS is the engine. If you need a pure-Python, dependency-free G2P that
-  matches a specific AhoTTS version, see the companion port project.
+The output is that of the engine release that [Versions](versions.md) names. Other releases transcribe some words differently. The [tests](testing.md) hold the output of this package.
 
 ---
-[← Usage](usage.md) · [Home](README.md) · [Architecture →](architecture.md)
+[← Usage](usage.md) · [Home](index.md) · [Architecture →](architecture.md)

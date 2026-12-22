@@ -1,29 +1,27 @@
-# Licensing & credits
+# Licensing and credits
 
-pyAhoTTS carries a **split license**. The Python wrapper, the upstream engine
-code, and the bundled voice and linguistic data are licensed differently.
+<!-- agent-hint
+covers: the licences of the wrapper, the engine and the data
+source: LICENSE, setup.py, COPYRIGHT_and_LICENSE_code.txt, COPYRIGHT_and_LICENSE_voices.txt
+generated: no
+verify: grep -q 'OSI Approved :: MIT License' setup.py && grep -q 'Version 3, 29 June 2007' LICENSE
+see: index.md
+-->
 
-| Component | License |
-|---|---|
-| Python wrapper (`pyahotts/__init__.py`, packaging) | MIT |
-| AhoTTS engine sources (`src/`, compiled to `libhtts`) | GPL-3.0+ (Aholab / UPV-EHU) |
-| Voice models & linguistic data (`data_tts/`, dictionaries) | CC BY-SA 3.0 (Aholab / UPV-EHU) |
+The parts of this package have different terms. This page lists them.
 
-See `COPYRIGHT_and_LICENSE_code.txt` and `COPYRIGHT_and_LICENSE_voices.txt` in the
-repository root for the authoritative terms. Because the distributed library links
-the GPL-3.0+ engine, the GPL-3.0+ governs redistribution of the **binary**
-package. The MIT wrapper code may be reused under MIT.
+| Part | Terms | Where they are stated |
+| :--- | :--- | :--- |
+| AhoTTS engine (`src/`, `libhtts`) | GPL-3.0+, with a modified BSD part (`hts_engine`) | `COPYRIGHT_and_LICENSE_code.txt` |
+| Voices and linguistic data (`data_tts/`) | Creative Commons Attribution-ShareAlike 3.0 Unported | `COPYRIGHT_and_LICENSE_voices.txt` |
+| Repository | GPL version 3 | `LICENSE` |
+| Package metadata | MIT | the classifier in `setup.py` |
+
+`LICENSE` and `setup.py` do not agree. The package contains the GPL engine, so follow GPL-3.0+ when you redistribute it.
 
 ## Credits
 
-- **AhoTTS**: Aholab Signal Processing Laboratory, University of the Basque
-  Country (UPV/EHU). Linguistic processing for Basque and Spanish, and the
-  AhoCoder vocoder. For upstream sources and releases, see [Versions](versions.md).
-- Python bindings build on the [ekaitz-zarraga/AhoTTS](https://github.com/ekaitz-zarraga/AhoTTS)
-  fork. The Ministerio para la Transformación Digital y de la Función Pública
-  and the Plan de Recuperación, Transformación y Resiliencia funded the
-  bindings. The EU (NextGenerationEU) funded this work within the ILENIA
-  project (ref. 2022/TL22/00215337).
+AhoTTS is the work of the Aholab Signal Processing Laboratory, University of the Basque Country (UPV/EHU), which did the linguistic processing, the AhoCoder vocoder and the integration. The bindings build on the [ekaitz-zarraga/AhoTTS](https://github.com/ekaitz-zarraga/AhoTTS) fork. The Ministerio para la Transformación Digital y de la Función Pública and the Plan de Recuperación, Transformación y Resiliencia funded the bindings. The EU (NextGenerationEU) funded this work within the ILENIA project, reference 2022/TL22/00215337.
 
 ---
-[← Testing](testing.md) · [Home](README.md)
+[← Testing](testing.md) · [Home](index.md)

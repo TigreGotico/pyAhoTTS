@@ -1,86 +1,58 @@
-# AhoTTS Python
+# pyAhoTTS
 
-[AhoTTS](https://github.com/aholab/AhoTTS) is a Text-to-Speech system for Basque and Spanish.
-It includes linguistic processing and built voices for both languages. Its acoustic engine is
-based on hts_engine and uses a vocoder called AhoCoder. The Aholab Signal Processing
-Laboratory at the Bilbao School of Engineering (University of the Basque Country) develops
-AhoTTS.
+<!-- agent-hint
+covers: what pyahotts does, how to install it and how to run it
+source: pyahotts/__init__.py, setup.py
+generated: no
+verify: python -c "from pyahotts import AhoTTS; t=AhoTTS(); assert t.get_phonemes('Bai eta ez.', ipa=True) == [['b', \"'a\", 'j'], ['e', 't', 'a'], [\"'e\", 'ʂ']] and len(t.get_tts('Kaixo mundua!')) > 0"
+see: docs/index.md
+-->
 
-## Compile
+`pyahotts` is a Python binding for [AhoTTS](https://github.com/aholab/AhoTTS), the Basque and Spanish text-to-speech system of the Aholab Signal Processing Laboratory, University of the Basque Country (UPV/EHU). It gives you audio and phoneme transcriptions. The wheel holds the compiled engine, one voice for each language and the dictionaries, so you compile nothing on Linux `x86_64` and `aarch64`.
+
+## Install
 
 ```bash
-git clone https://github.com/TigreGotico/pyAhoTTS
-cd pyAhoTTS
-mkdir build
-cd build
-cmake .. 
-make
+uv pip install --prerelease=allow pyahotts
 ```
 
-## Usage
-
-```python
-from pyahotts import AhoTTS
-
-# libhtts_x86_64.so and libhtts_aarch64.so is bundled with the package
-# for other archs like x86 (32bit) you need to pass lib_path
-tts = AhoTTS(
-    lib_path="/home/miro/PycharmProjects/AhoTTS/libhtts_x86.so"
-)
-
-audio_bytes = tts.get_tts("Kaixo Mundua!", lang="eu", wav_path="output_eu.wav")
-
-if audio_bytes:
-    print(f"Generated {len(audio_bytes)} bytes of audio.")
-
-audio_bytes = tts.get_tts("Hola Mundo", lang="es", wav_path="output_es.wav")
-
-if audio_bytes:
-    print(f"Generated {len(audio_bytes)} bytes of audio.")
-```
-
-## Phonemes (phonetic transcription)
-
-`get_tts` synthesizes audio. `get_phonemes` runs only the linguistic front end
-(number/date/abbreviation normalization, grapheme-to-phoneme, syllabification and
-lexical stress) and returns the SAMPA (or IPA) transcription. This is the AhoTTS
-linguistic analysis exposed directly, without the acoustic stage.
-
-Full documentation: [`docs/`](docs/README.md).
+## Quickstart
 
 ```python
 from pyahotts import AhoTTS
 
 tts = AhoTTS()
-
-# one list of phones per word; lexical stress is a leading "'" on the nucleus
-tts.get_phonemes("Bai eta ez.", lang="eu")
-# [['b', "'a", 'j'], ['e', 't', 'a'], ["'e", 's`']]
-
-tts.get_phonemes("Bai eta ez.", lang="eu", ipa=True)
-# [['b', "'a", 'j'], ['e', 't', 'a'], ["'e", 'ʂ']]
+audio = tts.get_tts("Kaixo mundua!", lang="eu", wav_path="eu.wav")
+print(len(audio), "bytes")
+print(tts.get_phonemes("Bai eta ez.", lang="eu", ipa=True))
 ```
 
-## LICENSE
-
-Read `COPYRIGHT_and_LICENSE_code.txt` and `COPYRIGHT_and_LICENSE_voices.txt`
-
+```text
+41442 bytes
+[['b', "'a", 'j'], ['e', 't', 'a'], ["'e", 'ʂ']]
 ```
-Basque (voice models & linguistic data):
-	Copyright: Aholab Signal Processing Laboratory, University of the Basque Country (UPV/EHU)
-	License: The files in this package are licensed under a Creative Commons Attribution-ShareAlike 3.0 Unported License.
-	         http://creativecommons.org/licenses/by-sa/3.0/
 
-Spanish: (voice models & linguistic data):
-	Copyright: Aholab Signal Processing Laboratory, University of the Basque Country (UPV/EHU)
-	License: The files in this package are licensed under a Creative Commons Attribution-ShareAlike 3.0 Unported License.
-	         http://creativecommons.org/licenses/by-sa/3.0/
-```
+Give `get_tts` one sentence in each call, and read [its limits](docs/usage.md#limits) before you use it with Spanish text.
+
+## Documentation
+
+| Page | What you get there |
+| :--- | :--- |
+| [Index](docs/index.md) | The reading order of all pages |
+| [Usage](docs/usage.md) | The `AhoTTS` class, installation and limits |
+| [Phonemes](docs/phonemes.md) | The phoneme output, SAMPA and IPA |
+| [Architecture](docs/architecture.md) | The binding and the C engine |
+| [Building](docs/building.md) | How to build `libhtts` |
+| [Versions](docs/versions.md) | Which AhoTTS release this package holds |
+| [Testing](docs/testing.md) | The tests and the golden fixtures |
+| [Licensing](docs/licensing.md) | The licences and the credits |
+
+## Licence
+
+`LICENSE` holds GPL version 3. `setup.py` declares MIT. AhoTTS states GPL-3.0+ for the engine and CC BY-SA 3.0 for the voices and linguistic data. Read [Licensing](docs/licensing.md) before you redistribute the package.
 
 ## Credits
 
-<img src="img.png" width="128"/>
+<img src="img.png" width="128" alt="Logos of the funding bodies"/>
 
-> The Ministerio para la Transformación Digital y de la Función Pública and the Plan de Recuperación, Transformación y Resiliencia funded the Python bindings for AhoTTS. The EU (NextGenerationEU) funded this work within the ILENIA project, reference 2022/TL22/00215337.
-
-> Based on the [fork from @ekaitz-zarraga](https://github.com/ekaitz-zarraga/AhoTTS).
+The Ministerio para la Transformación Digital y de la Función Pública and the Plan de Recuperación, Transformación y Resiliencia funded the Python bindings. The EU (NextGenerationEU) funded this work within the ILENIA project, reference 2022/TL22/00215337. The bindings build on the [AhoTTS fork by ekaitz-zarraga](https://github.com/ekaitz-zarraga/AhoTTS).
