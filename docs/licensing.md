@@ -18,7 +18,9 @@ This package is a Python wrapper over a C++ engine, voices and dictionaries. The
 | Repository | GPL version 3 | `LICENSE` | `Version 3, 29 June 2007` |
 | Package metadata | MIT | `setup.py` | `License :: OSI Approved :: MIT License` |
 
-The files do not agree. `setup.py` declares MIT for the whole package. The package is the Python wrapper (`pyahotts/__init__.py` and the packaging) together with the GPL-3.0+ engine that it links and the CC BY-SA 3.0 voices and linguistic data, and `LICENSE` holds the GPL. No licence file states MIT terms, and no file says that MIT covers only the wrapper.
+The files do not agree. `setup.py` declares MIT for the whole package. The package is the Python wrapper (`pyahotts/__init__.py` and the packaging) together with the GPL-3.0+ engine that it links and the CC BY-SA 3.0 voices and linguistic data, and `LICENSE` holds the GPL. No licence file states MIT terms.
+
+MIT is meant for the Python wrapper only: you may reuse that code under MIT. The compiled package links the GPL-3.0+ engine, so the GPL-3.0+ governs its redistribution.
 
 ## Credits
 
