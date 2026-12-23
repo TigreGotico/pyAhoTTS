@@ -4,7 +4,7 @@
 covers: the format of get_phonemes and the SAMPA to IPA map
 source: pyahotts/__init__.py, src/htts_wrapper.cpp
 generated: no
-verify: python -c "from pyahotts import AhoTTS, SAMPA_TO_IPA; assert SAMPA_TO_IPA['s\`'] == 'ʂ' and AhoTTS().get_phonemes('Kaixo mundua!', ipa=True) == [['k', 'a', 'j', 'ʃ', \"'o\"], ['m', 'u', 'n', 'd', \"'u\", 'a']]"
+verify: python -c "import re,sys,subprocess as s,textwrap as w; t=open(sys.argv[1]).read(); b=lambda k: ''.join(w.dedent(x) for x in re.findall(r'^ *\x60{3}'+k+r'\n(.*?)^ *\x60{3}',t,re.S|re.M)); f=lambda p: p.stdout+'FAILED'*bool(p.returncode); r=lambda *c: f(s.run(c,capture_output=True,text=True)); sys.exit(r(sys.executable,'-c',b('python'))!=b('text') or any(r('bash','-c',c).split()!=re.sub('(?m)^# ','',o).split() for c,o in re.findall(r'(?m)^(\w.*)\n((?:# .*\n)+)',b('bash'))))" docs/phonemes.md
 see: architecture.md
 -->
 

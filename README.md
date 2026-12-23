@@ -4,7 +4,7 @@
 covers: what pyahotts does, how to install it and how to run it
 source: pyahotts/__init__.py, setup.py
 generated: no
-verify: python -c "from pyahotts import AhoTTS; t=AhoTTS(); assert t.get_phonemes('Bai eta ez.', ipa=True) == [['b', \"'a\", 'j'], ['e', 't', 'a'], [\"'e\", 'ʂ']] and len(t.get_tts('Kaixo mundua!')) > 0"
+verify: python -c "import re,sys,subprocess as s,textwrap as w; d=__import__('tempfile').TemporaryDirectory(); t=open(sys.argv[1]).read(); b=lambda k: ''.join(w.dedent(x) for x in re.findall(r'^ *\x60{3}'+k+r'\n(.*?)^ *\x60{3}',t,re.S|re.M)); f=lambda p: p.stdout+'FAILED'*bool(p.returncode); r=lambda *c: f(s.run(c,capture_output=True,text=True,cwd=d.name)); sys.exit(r(sys.executable,'-c',b('python'))!=b('text') or any(r('bash','-c',c).split()!=re.sub('(?m)^# ','',o).split() for c,o in re.findall(r'(?m)^(\w.*)\n((?:# .*\n)+)',b('bash'))))" README.md
 see: docs/index.md
 -->
 

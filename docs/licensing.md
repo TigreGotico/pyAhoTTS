@@ -4,20 +4,21 @@
 covers: the licences of the wrapper, the engine and the data
 source: LICENSE, setup.py, COPYRIGHT_and_LICENSE_code.txt, COPYRIGHT_and_LICENSE_voices.txt
 generated: no
-verify: grep -q 'OSI Approved :: MIT License' setup.py && grep -q 'Version 3, 29 June 2007' LICENSE
+verify: python -c "import re; R=re.findall(r'(?m)^.*\| \x60([\w.]+)\x60 \| \x60(.+)\x60 .$',open('docs/licensing.md').read()); assert len(R)==5 and all(q in open(f,encoding='latin-1').read() for f,q in R)"
 see: index.md
 -->
 
-The parts of this package have different terms. This page lists them.
+This package is a Python wrapper over a C++ engine, voices and dictionaries. The parts have different terms, and this page quotes the file that states each one.
 
-| Part | Terms | Where they are stated |
-| :--- | :--- | :--- |
-| AhoTTS engine (`src/`, `libhtts`) | GPL-3.0+, with a modified BSD part (`hts_engine`) | `COPYRIGHT_and_LICENSE_code.txt` |
-| Voices and linguistic data (`data_tts/`) | Creative Commons Attribution-ShareAlike 3.0 Unported | `COPYRIGHT_and_LICENSE_voices.txt` |
-| Repository | GPL version 3 | `LICENSE` |
-| Package metadata | MIT | the classifier in `setup.py` |
+| Part | Terms | File | Text in the file |
+| :--- | :--- | :--- | :--- |
+| AhoTTS engine (`src/`, compiled to `libhtts`) and the AhoCoder vocoder | GPL-3.0+ | `COPYRIGHT_and_LICENSE_code.txt` | `GPL-3.0+` |
+| `hts_engine`, a part of the engine | modified BSD | `COPYRIGHT_and_LICENSE_code.txt` | `Modified BSD (Compatible with GNU GPL)` |
+| Voices and linguistic data (`data_tts/`) | CC BY-SA 3.0 | `COPYRIGHT_and_LICENSE_voices.txt` | `Creative Commons Attribution-ShareAlike 3.0 Unported License` |
+| Repository | GPL version 3 | `LICENSE` | `Version 3, 29 June 2007` |
+| Package metadata | MIT | `setup.py` | `License :: OSI Approved :: MIT License` |
 
-`LICENSE` and `setup.py` do not agree. The package contains the GPL engine, so follow GPL-3.0+ when you redistribute it.
+The files do not agree. `setup.py` declares MIT for the whole package. The package is the Python wrapper (`pyahotts/__init__.py` and the packaging) together with the GPL-3.0+ engine that it links and the CC BY-SA 3.0 voices and linguistic data, and `LICENSE` holds the GPL. No licence file states MIT terms, and no file says that MIT covers only the wrapper.
 
 ## Credits
 

@@ -4,7 +4,7 @@
 covers: how the Python binding and the C engine fit together
 source: pyahotts/__init__.py, src/htts_wrapper.cpp
 generated: no
-verify: grep -q 'transcribe_text' src/htts_wrapper.cpp && grep -q 'def _recreate_tts' pyahotts/__init__.py
+verify: python -c "import re; t=open('docs/architecture.md').read(); T=''.join(re.findall(r'(?m)^\| (\x60.*?) \|',t)); W=open('src/htts_wrapper.cpp').read(); assert set(re.findall(r'\x60(\w+)(?:\(|\x60)',T))==set(re.findall(r'(?m)^\w[\w* ]*?(\w+)\([^;\n]*\{$',W))"
 see: building.md
 -->
 
